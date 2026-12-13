@@ -3,7 +3,8 @@ import { ExpoConfig, ConfigContext } from 'expo/config';
 export default ({ config }: ConfigContext): ExpoConfig => ({
     ...config,
     name: 'volunteam',
-    slug: 'volunteam',
+    slug: 'voluteamrylan',
+    owner: 'coreman14s-team',
     version: '1.0.0',
     orientation: 'portrait',
     icon: './assets/icon.png',
@@ -19,6 +20,9 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     ios: {
         supportsTablet: true,
     },
+    android: {
+        package: 'com.coreman14.volunteam',
+    },
     web: {
         favicon: './assets/favicon.png',
     },
@@ -30,10 +34,20 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
                 cameraPermission: 'The app accesses your camera to let you add pictures to events.',
             },
         ],
+        [
+            'expo-build-properties',
+            {
+                android: {
+                    gradleProperties: {
+                        'org.gradle.jvmargs': '-Xmx4096m -XX:MaxMetaspaceSize=1024m -Xss4m',
+                    },
+                },
+            },
+        ],
     ],
     extra: {
         eas: {
-            projectId: '954f3b8e-1155-4f8f-8601-a2b3126da39e',
+            projectId: 'f5acdb09-56c1-45d7-af88-6142e27acfbe',
         },
         IMGBB_API_KEY: process.env.IMGBB_API_KEY,
     },
